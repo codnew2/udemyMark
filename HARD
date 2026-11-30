@@ -1,0 +1,125 @@
+Eu começaria com timeout em cada chamada, porque sem ele não consigo detectar a falha. Depois, retry apenas para erros transitórios, como timeout e 5xx, com poucas tentativas, backoff exponencial com jitter para evitar tempestade de retries, e só em operações idempotentes. Junto, um circuit breaker: se a taxa de erro do serviço instável passar de um limite, ele abre e eu falho rápido, passando por half-open para testar a recuperação. Também chamaria os três serviços em paralelo e definiria um fallback: se o dado do serviço instável for opcional, devolvo a resposta parcial ou do cache, e se for essencial, converso com o negócio sobre o que priorizar, latência ou completude. O trade-off é que o retry aumenta a latência no pior caso e o fail fast reduz a completude, em troca de disponibilidade e proteção do BFF."
+
+
+Eu usaria CQRS, separando o modelo de escrita do de leitura. O de escrita fica enxuto, com poucas validações e relacionamentos, otimizado para inserir rápido e de forma consistente. O de leitura é desnormalizado e desenhado para as consultas que eu preciso, e pode escalar de forma independente. A escrita publica eventos, por exemplo no Kafka, usando outbox para não perder nenhum, e um consumidor idempotente atualiza o modelo de leitura. O trade-off é que eu aceito consistência eventual, então a leitura pode ficar atrasada, e ganho com isso performance e escala independentes nos dois lados. Em troca, tenho mais complexidade e dado duplicado, e preciso monitorar o lag da projeção e ter como reconstruir o modelo de leitura por replay."
+
+
+"Transação atômica é aquela em que um conjunto de operações é tratado como uma unidade indivisível: ou todas são aplicadas, ou nenhuma. Se uma falhar no meio, o banco faz rollback e desfaz o que já tinha feito. Por exemplo, numa transferência, o débito na conta de origem e o crédito na de destino acontecem juntos ou não acontecem. É o A do ACID. Vale diferenciar do CAP, onde o C é consistência entre réplicas em um sistema distribuído, um conceito diferente."
+
+
+Pesquisar: 
+
+**Matheus — 44:16:** A woman. E tipo assim, olhando, por exemplo, ainda para Dynamo, assim, como que você, que estratégia que você usa para que a gente consiga lidar com limites, por exemplo, de RCU e WCU do Dynamo? Imagina só que a gente tem um fluxo que ele tem 3, 4k de RCU e WCU durante o dia e do nada a gente tem spikes. Por exemplo, tipo assim, esses 2, 3k aqui, eles vão para 20 e são spikes, não são nem gradativos, por exemplo. Que estratégia você conhece que permite a gente lidar com esse tipo de cenário?
+
+
+————
+
+Pergunta: Imagine que um cliente possui dez mil reais investidos. Ele realiza três resgates legítimos de mil reais cada. São três eventos diferentes, com três chaves de idempotência diferentes.
+Porém, três consumidores processam esses eventos simultaneamente. Todos consultam a posição de dez mil reais, subtraem mil e persistem nove mil reais.
+A posição final deveria ser sete mil reais, mas ficou em nove mil.
+Qual problema aconteceu nesse cenário? A idempotência seria suficiente para resolvê-lo? Como você resolveria isso utilizando Kafka e PostgreSQL?
+Resposta: Isso é uma race condition, mais especificamente um lost update. Idempotência não resolve, porque são três eventos legítimos com chaves diferentes. O que falta é controle de concorrência. Com Kafka e Postgres, você pode usar o ID da conta como chave de particionamento no Kafka, garantindo que eventos da mesma conta caiam na mesma partição e sejam processados em ordem por um consumidor por vez. E no Postgres, fazer update atômico, por exemplo, atualizar saldo com uma instrução que já debita direto. Assim, uma atualização acontece por vez e você chega nos 7 mil corretos. Trade-off: serializa por conta, pode aumentar latência.
+
+
+Você estruturou bem a resposta: identificou o problema, apresentou a solução e explicou o trade-off
+
+
+—
+
+
+—————
+
+KAFKA
+
+Pergunta: Imagine que você tenha um tópico Kafka com dez partições e cinco consumidores pertencentes ao mesmo Consumer Group.
+Como o Kafka distribui essas partições entre os consumidores? O que acontece se um desses consumidores cair? E o que aconteceria se você aumentasse para quinze consumidores?
+ Resposta: No cenário, 10 partições e 5 consumidores em média dão 2 partições por consumidor. Se um cair, o Kafka faz rebalance e redistribui as partições entre os 4 restantes, retomando do último offset confirmado. Se subir para 15 consumidores, só 10 ficam ativos e 5 ficam ociosos, porque uma partição só pode ser atribuída a um consumidor por vez dentro do grupo.
+
+Guarde estas duas regras do Kafka:
+Um consumidor pode assumir várias partições, mas uma partição não pode ser atribuída a dois consumidores do mesmo Consumer Group simultaneamente.
+
+
+CONCORRENCIA
+
+Usando seu exemplo da cozinha:
+* Concorrência: um cozinheiro alterna entre cortar a cebola, preparar o tomate e cuidar do fogo. Ele consegue progredir em várias tarefas, mas executa uma de cada vez.
+* Paralelismo: quatro cozinheiros executam tarefas diferentes exatamente no mesmo instante.
+*    Concorrência: várias tarefas em andamento ao mesmo tempo, mas só uma está sendo executada por vez. Elas se revezam. Paralelismo: várias tarefas sendo executadas de verdade ao mesmo tempo, cada uma no seu próprio núcleo da CPU. Com quatro vCPUs, podemos executar até quatro threads simultaneamente,  A concorrência é alternar tarefas ali no mesmo tempo, né, ao mesmo tempo ali com a vCPU, porque o escalonador ali ele troca as threads, né, o escalonador ele troca as threads
+* 
+
+
+REPLICACAO SINCRONA E ASSINCRONA  Na replicação síncrona, o banco primário aguarda a confirmação da réplica síncrona antes de retornar sucesso ao cliente. Isso aumenta a latência, mas reduz o risco de perda de transações confirmadas. Também pode comprometer a disponibilidade de escrita caso a réplica fique indisponível.
+Na replicação assíncrona, o banco primário confirma a transação sem aguardar a réplica. Isso reduz a latência, mas existe o risco de perder transações confirmadas caso o primário falhe antes de replicá-las.
+
+
+
+Per: Imagine que você tenha um banco primário e uma réplica síncrona. A comunicação entre eles foi interrompida, mas o primário continua funcionando normalmente.
+O que pode acontecer com as novas transações? Você permitiria que o banco continuasse aceitando escritas? Como justificaria essa decisão considerando o teorema CAP?
+Diante de uma partição de rede, considerando que a replicação síncrona é obrigatória, o banco primário não consegue confirmar a replicação das novas transações. Como estamos tratando de um sistema financeiro, eu priorizaria a consistência em detrimento da disponibilidade, seguindo uma abordagem CP do teorema CAP. Portanto, não confirmaria novas transações enquanto não fosse possível garantir as condições de consistência e durabilidade exigidas pelo sistema.
+
+——————
+
+Quando usar vertical? Quando precisa de uma solução mais simples e rápida, a aplicação não está preparada para distribuir carga, ou identifica um gargalo computacional em uma máquina. 
+Quando usar horizontal? Quando a demanda é elevada ou variável, quando precisa de maior disponibilidade e tolerância a falhas, ou quando a carga de trabalho pode ser distribuída.
+
+——————
+
+Imagine que você tenha uma arquitetura de microsserviços e que o tempo de resposta de uma API tenha aumentado de 200 milissegundos para 5 segundos. Entretanto, nenhuma aplicação está apresentando erros.
+
+R:identificaria os sintomas com métricas, como RED, USE e os quatro golden signals. Latência, tráfego, erros e saturação. Depois, usaria tracing distribuído pra enxergar o caminho da requisição entre os serviços, além de logs centralizados. Diagnóstico. Pode ser downstream lento, pool de conexões saturado ou retry silencioso.
+
+———————
+
+Imagine um serviço crítico que precisa continuar funcionando mesmo quando uma dependência externa cai totalmente. Como você desenharia essa resiliência desde o início?
+
+R: Aqui se um recurso cair, eu tento preservar ele ali, retornando uma resposta degradada, então, utilizaria ali o retry, o circuit break e tentaria devolver uma resposta degradada ali, por exemplo, mostrar os dados que estão em cache, mensagem clara ou limitar funcionalidades não críticas, pra não travar o fluxo principal
+
+—————
+
+Imagine que você criou essa tabela de eventos processados, mas não colocou o registro do identificador e a atualização do pedido dentro da mesma transação ACID.
+O consumidor registra o identificador do evento, mas cai antes de atualizar o pedido.
+Quando ele voltar e receber novamente a mensagem, qual problema acontecerá? E por que a atomicidade é tão importante nesse cenário?
+R: Nesse cenário, o consumidor identificaria o evento como já processado e não executaria a atualização do pedido, gerando uma inconsistência. Por isso, utilizaria uma transação ACID para garantir que o registro da chave de idempotência e a atualização do pedido aconteçam atomicamente. Dessa forma, ou ambas as operações são confirmadas, ou ambas são revertidas
+
+O problema é que, ao consumi-la de novo, o consumidor veria o identificador já registrado, acharia que tudo foi feito e não atualizaria o pedido.
+
+
+———————
+
+
+Imagine que a aplicação atualizou o cadastro no PostgreSQL, mas caiu antes de conseguir invalidar o Redis. O cache continua retornando informações antigas.
+Como você garantiria que essa invalidação acontecesse posteriormente, mesmo após a falha da aplicação, sem depender exclusivamente do TTL?
+R: Não queremos dez mil requisições indo uma a uma no banco; a ideia é só uma consultar o banco, preencher o cache e as outras pegarem do Redis. Numa resposta de especialista eu diria: 'Para evitar Cache Stampede, uso um distributed lock no Redis, só uma requisição vai no banco e repop ula o cache, as outras aguardam um tempo limitado e consultam de novo.' Assim reduz imos a carga no banco e evit amos sobrec arga. Também colocaria expiração no lock pra não ficar preso.
+
+
+——————
+
+Imagine que as duas transferências consultem simultaneamente o saldo de mil reais. Ambas verificam que existe saldo suficiente para transferir oitocentos reais e ambas aprovam a operação indevidamente.
+Para evitar uma Race Condition, você poderia utilizar:
+Pessimistic Locking: bloqueia o registro durante a transação.  Nesse cenário bancário, eu poderia escolher o Pessimistic Locking, utilizando o SELECT FOR UPDATE, desde que o bloqueio e a atualização aconteçam dentro da mesma transação.  ——————  Saga tbm aceita em sharing 
+
+—————
+
+Imagine que um atacante está tentando adivinhar tokens de acesso na sua API. O que você faria para reduzir esse risco?
+R= Eu adicionaria um WAF ali na frente, pra tentar pegar esses padrões ali e bloquear esses solicitações maliciosas e também colocaria um token de expiração rápida ali
+
+———————
+
+Imagine que uma chave muito consultada no Redis expire. Nesse mesmo instante, dez mil requisições simultâneas recebem um cache miss e tentam consultar diretamente o PostgreSQL, sobrecarregando o banco de dados.
+R= Não queremos dez mil requisições indo uma a uma no banco; a ideia é só uma consultar o banco, preencher o cache e as outras pegarem do Redis. Então para evitar usaria um distributed lock no Redis, só uma requisição vai no banco e repop ula o cache, as outras aguardam um tempo limitado e consultam de novo.' Assim reduz imos a carga no banco e evit amos sobrec arga. Também colocaria expiração no lock pra não ficar preso.
+
+—————— 
+Imagine um sistema bancário em que um cliente possui mil reais de saldo e realiza simultaneamente duas transferências de oitocentos reais.
+Como você garantiria que apenas uma dessas transferências fosse aprovada? Quais mecanismos utilizaria no banco de dados para evitar esse problema de concorrência?
+R= O problema aqui é o controle de concorrência. No PostgreSQL, daria pra usar bloqueio pessimista com um SELECT FOR UPDATE dentro de uma transação. Isso bloquearia o registro do saldo enquanto a primeira transferência estivesse em andamento. A primeira tiraria os 800 reais; quando a segunda conseguisse ler o saldo, já veria só 200 reais e seria negada. Outra opção seria uma atualização atômica condicionada à existência de saldo suficiente.
+
+Ou poderia: Pessimistic Locking Isso bloquearia o registro do saldo para alterações concorrentes enquanto a primeira transferência estivesse sendo processada.
+
+———————
+
+Imagine que o consumidor Kafka tenha cem mensagens para processar, mas a quinta mensagem apresenta um erro persistente. Você não quer que essa mensagem impeça o processamento das demais.
+R=Eu utilizaria três estratégias:
+* Retry com Backoff: tentaria processar novamente a mensagem caso o erro fosse transitório, aumentando o intervalo entre as tentativas.
+* Dead Letter Queue: após esgotar as tentativas, encaminharia a mensagem problemática para um tópico separado no Kafka.
+Observabilidade: geraria logs, métricas e alertas para investigar a causa do erro e permitir o reprocessamento posterior.  Confirmaria o offset somente após garantir o encaminhamento da mensagem para a DLQ. Também avaliaria se o negócio exige preservar a ordem das mensagens, pois ignorar uma mensagem problemática pode comprometer essa garantia.
+
