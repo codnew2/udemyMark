@@ -1,0 +1,85 @@
+PERGUNTAS ENTREGAS E RESULTADOS
+
+não lembro de um caso exatamente assim, mas o mais parecido foi..."
+
+
+#1. Portal IuInspector
+
+    Situação Qual era o contexto?: problema de custo e de dependência operacional
+    Tarefa Qual era o meu desafio?: Para investigar incidentes em produção no Salesforce, profissionais técnicos precisavam ter uma licença,
+    Ação O que eu fiz?
+        - solução na AWS, integrada ao Salesforce, que disponibilizava a consulta aos dados de produção em modo somente leitura
+    Resultado Qual foi o impacto?
+        -economia aproximada de 50 mil dólares por ano com licenças
+        -reduziu tempo de sustentação qu era em media 5h para em media 1h min
+
+
+#2. Framework CRMA
+
+    Situação Qual era o contexto : cargas de dados do CRM Analytics demoravam mto 
+    Tarefa: Qual era o meu desafio?
+    Ação: O que eu fiz?
+    Resultado Qual foi o impacto?
+        - 6h para 45 min
+        - Mais de 20 cargas utilizando a solução
+
+
+#3. Glue Democratizador
+
+    Situação: Qual era o contexto?
+    Tarefa: Qual era o meu desafio?
+    Ação: O que eu fiz?
+        Dados
+    Resultado: Qual foi o impacto?
+
+
+#3. Memoria do cliente
+
+    Situação: Qual era o contexto?
+    Tarefa: Qual era o meu desafio?
+    Ação: O que eu fiz?
+        Dados
+    Resultado: Qual foi o impacto?
+
+#4. Migração de cliente
+
+    Situação: Qual era o contexto?
+    Tarefa: Qual era o meu desafio?
+    Ação: O que eu fiz?
+        Dados
+    Resultado: Qual foi o impacto?
+    Lição: 
+	 -Dê 3 dias para 30min
+        -Aderência maior
+        -Tempo no sales
+
+#5 Api busca contatos 
+
+    Situação
+    Tarefa
+    Ação
+    Resultado
+	-  + 200 officer utilizando 
+	- contribuiu pra aumentar a taxa de conversão de prospects em clientes
+    (Lição)
+
+#6. Descomissionamento Mulesoft
+
+    Situação
+    Tarefa
+    Ação
+    Resultado
+    (Lição)
+        - Save de ~700mil ano de licença
+
+#Conflitos
+    Willam
+        Prazo não concordava
+
+    Ayrton
+        2 empregos
+
+    Espec I - GO / Python
+    ========================================
+    Resultado e resolução de problemas
+
