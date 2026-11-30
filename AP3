@@ -1,0 +1,203 @@
+PERGUNTAS LIDERANCA
+
+Minha proposta é seguirmos da seguinte maneira: primeiro estruturamos as respostas para todas as perguntas dessa entrevista, utilizando seus cases reais. Depois, simulamos a entrevista de liderança, comigo assumindo o papel da especialista 2, fazendo perguntas de aprofundamento e avaliando suas respostas de 0 a 10.
+
+Me conta um pouco sobre a sua trajetória profissional e sobre o que você faz hoje dentro do banco. Quais são suas principais responsabilidades técnicas e não técnicas?
+
+Iniciei minha trajetória no Itaú em 2020, como terceiro, pela consultoria Antlia, atuando em um projeto de CRM aqui no BBA.
+Nesse período, atuei como desenvolvedor full stack e também como Tech Lead de uma squad composta por seis integrantes.
+Participei de projetos voltados à gestão da carteira de clientes dos officers, cujo objetivo era proporcionar uma visão consolidada dos clientes que estavam sob sua responsabilidade. Inicialmente, trabalhávamos em um ambiente on-premises e, posteriormente, começamos a migrar alguns componentes para a AWS.
+Em 2021, recebi o convite para ser internalizado pelo Itaú e passei a atuar em outro projeto de CRM, dessa vez na plataforma Salesforce, trabalhando tanto no desenvolvimento nativo da plataforma quanto na construção de integrações com a AWS.
+Posteriormente, passei a integrar o COE do BBA, onde minha atuação ganhou uma abrangência maior. Passei a desenvolver soluções não apenas para uma squad, mas também para atender necessidades da RT e da comunidade.
+Nesse período, tive a oportunidade de atuar na padronização de soluções, na disseminação de conhecimento, no apoio técnico a outros desenvolvedores e na construção de ferramentas que hoje fazem parte da rotina das equipes.
+Atualmente, estou iniciando uma nova etapa no CRM Cognitivo, um projeto que busca utilizar inteligência artificial para transformar as interações entre officers e clientes em insights que apoiem a definição de estratégias de relacionamento.
+Por ser um projeto novo, além do desenvolvimento, participo bastante das discussões arquiteturais, da definição de soluções junto aos demais desenvolvedores e dos alinhamentos com gerentes e superintendentes de negócio.
+Olhando para minha trajetória dentro do banco, considero que minha atuação evoluiu de um foco mais voltado à implementação técnica para uma atuação mais abrangente, envolvendo decisões arquiteturais, desenvolvimento de pessoas, comunicação com diferentes áreas e construção de soluções com impacto além da minha própria squad.
+
+
+Me conta uma situação em que você precisou apresentar ou defender uma ideia técnica para uma liderança ou para pessoas que não tinham conhecimento técnico sobre o assunto. Como você conduziu essa comunicação
+
+Comunicação visual - Utilizar diagramas, fluxogramas e representações visuais para facilitar o entendimento.
+Comunicação orientada a valor - Explicar o benefício da solução, em vez de focar na tecnologia utilizada.
+Storytelling - Construir uma narrativa que conecta problema, solução e impacto.
+
+Geralmente, antes de apresentar uma solução, procuro entender quem é o meu público, quais são suas necessidades e quais informações são relevantes para ele.
+Costumo utilizar recursos visuais, como diagramas e fluxogramas, além de analogias com situações do cotidiano, para facilitar a compreensão de conceitos mais complexos.
+Um exemplo recente foi o projeto Memória do Cliente, que estamos desenvolvendo aqui no BBA.
+O objetivo desse projeto é utilizar inteligência artificial para transformar as interações entre officers e clientes em informações relevantes, como pendências, oportunidades e histórico de relacionamento.
+Por ser uma iniciativa nova e estratégica para a comunidade, temos uma participação bastante próxima das lideranças de negócio, que acompanham a evolução das entregas. 
+
+Pra esse publico o interesse nao esta no funcionamento da solução, mas no valor gerado para o negocio
+Em uma dessas situações, precisei apresentar como funcionaria o processo desde a coleta das interações até a geração dos insights.
+
+Como o público era composto por lideranças de negócio, optei por utilizar um fluxograma de alto nível, abstraindo os detalhes de implementação e focando na jornada da informação, no funcionamento da solução e no valor que ela entregaria ao officer.
+Como resultado, as lideranças conseguiram perceber o potencial do produto, demonstrando ainda mais entusiasmo e expectativa em relação às próximas entregas.
+
+Nesse mesmo projeto, tive a oportunidade de interagir com outro público, que foi o jurídico.
+Ja esse publico o interesse nao esta no beneficio para o negocio , mas na finalidade dos dados na privacidade, na segurança das informações, no LGPD
+Como estávamos trabalhando com informações provenientes de e-mails e transcrições de reuniões, que poderiam conter dados sensíveis, a preocupação desse público era diferente.
+Nesse caso, direcionei minha comunicação para o ciclo de vida das informações, explicando quais dados seriam coletados, como seriam armazenados, estruturados e utilizados pela solução.
+O resultado foi o de acordo do jurídico para a coleta dessas informações, com algumas ressalvas, como restrições relacionadas aos níveis hierárquicos dos quais poderíamos coletar as interações.
+Ou seja, embora estivesse apresentando o mesmo projeto, utilizei abordagens diferentes de acordo com as necessidades de cada público.
+
+“Você já teve alguma situação em que precisou comunicar ao seu gerente ou a uma liderança de negócio que uma entrega não aconteceria na data acordada? Como você conduziu essa comunicação?”
+
+Uma situação recente aconteceu no projeto Memória do Cliente, que estamos desenvolvendo aqui no BBA.
+Por ser uma iniciativa estratégica para a comunidade, existia uma expectativa da liderança de apresentar a solução em um evento previsto para dezembro.
+Durante a evolução do projeto, identificamos um risco relacionado à capacidade do time. Tínhamos apenas uma cientista de dados atuando na frente de inteligência artificial, enquanto o time de engenharia estava concentrado na construção da arquitetura, dos serviços e das integrações necessárias para viabilizar a solução.
+Percebemos que, considerando o volume de atividades e a capacidade disponível, existia um risco significativo de não conseguirmos atender ao prazo esperado pelo negócio.
+Minha preocupação era não esperar a proximidade da data de entrega para comunicar esse problema.
+Então, junto com o time, estruturamos um cronograma, mapeando as atividades necessárias, a capacidade disponível e a previsão de conclusão.
+Com esse levantamento, conseguimos evidenciar que, mantendo a estrutura atual do time, nossa previsão de entrega ultrapassaria a data prevista para o evento.
+Levamos esse cenário para a liderança de maneira transparente e objetiva, demonstrando não apenas o risco de atraso, mas também os fatores que estavam contribuindo para ele.
+A liderança compreendeu a situação, deu maior atenção ao tema e conseguiu direcionar mais dois profissionais para atuar no projeto, aumentando nossa capacidade de execução.
+Essa experiência reforçou para mim a importância de antecipar riscos e comunicar problemas com transparência e evidências, permitindo que a liderança tenha tempo e informações suficientes para tomar decisões antes que o problema se concretize.
+Sim
+
+
+“Você já identificou alguma situação em que um conhecimento importante estava concentrado em você ou em outra pessoa? O que você fez para disseminar esse conhecimento para o time ou para a comunidade?”
+
+Sim. Um exemplo foi um portal que desenvolvi para permitir o upload de bases de dados que ainda não estavam democratizadas. Essa ferramenta passou a ser utilizada por diversas squads da nossa RT.
+Como fui responsável pelo desenvolvimento da solução, naturalmente o conhecimento sobre ela acabou ficando muito associado à minha pessoa.
+Percebi o impacto dessa dependência quando retornei de um período de férias e identifiquei que algumas evoluções da ferramenta estavam aguardando o meu retorno para serem realizadas.
+Isso me chamou a atenção, porque uma solução utilizada por diversas squads não deveria ter sua capacidade de evolução condicionada à disponibilidade de uma única pessoa.
+Embora já existisse uma documentação da ferramenta, percebi que ela, por si só, não estava sendo suficiente para gerar autonomia nos times.
+Aproveitei a necessidade daquela implementação para organizar uma sessão de compartilhamento de conhecimento com os desenvolvedores.
+Durante essa sessão, procurei entender quais eram as principais dúvidas e dificuldades que eles tinham em relação à ferramenta.
+A partir desse levantamento, gravei um vídeo explicativo, abordando essas dúvidas, e disponibilizei o material no SharePoint, complementando a documentação que já existia.
+Como resultado, as squads passaram a ter mais autonomia e, atualmente, quando precisam realizar alguma evolução na ferramenta, os próprios desenvolvedores conseguem implementar as alterações.
+Essa experiência me trouxe um aprendizado importante: não basta construir uma solução reutilizável e disponibilizar sua documentação. É necessário garantir que o conhecimento também seja disseminado, para que a solução consiga evoluir independentemente de quem a desenvolveu.
+
+“Você já teve alguma situação em que apresentou uma proposta ou solução e encontrou resistência por parte da liderança? Como você lidou com essa resistência e conseguiu influenciar a tomada de decisão?”
+
+Sim. Uma situação que considero bastante relevante aconteceu em um projeto de integração de dados entre a AWS e o CRM Analytics da Salesforce.
+Na época, utilizávamos o MuleSoft para realizar essas cargas de dados. Algumas cargas levavam aproximadamente seis horas para serem concluídas e, caso fosse identificado algum problema nos dados após a publicação em produção, precisávamos realizar um novo processamento, comprometendo praticamente um dia inteiro de trabalho.
+Identifiquei uma oportunidade de melhoria nesse processo e propus a construção de um framework de cargas utilizando a AWS.
+Porém, encontrei certa resistência à proposta, pois, naquele momento, existia um direcionamento estratégico da área para a adoção de ferramentas low-code, principalmente a Digibee.
+Eu compreendia esse direcionamento, mas tinha algumas preocupações relacionadas à volumetria dos dados e à capacidade da ferramenta de atender aos requisitos técnicos daquele cenário.
+Em vez de continuar defendendo minha proposta apenas com argumentos técnicos, decidi realizar uma prova de conceito na própria Digibee.
+Realizei testes utilizando uma volumetria próxima à do cenário real e avaliei os componentes disponíveis na ferramenta.
+Com isso, consegui identificar limitações que comprometeriam o atendimento aos requisitos da solução.
+Apresentei essas evidências aos envolvidos, demonstrando por que, naquele cenário específico, uma implementação na AWS seria mais adequada.
+A partir dessa análise, conseguimos chegar a um consenso e seguir com a construção do framework na AWS.
+Como resultado, conseguimos reduzir o tempo de processamento das cargas de aproximadamente seis horas para 45 minutos, representando uma redução de 87,5%.
+Essa experiência reforçou para mim que a melhor maneira de lidar com resistências técnicas não é tentar impor uma opinião, mas compreender o direcionamento das outras partes e transformar as divergências em hipóteses que possam ser validadas por meio de evidências.
+
+Quando você participa de uma decisão técnica importante, como costuma registrar essa decisão e garantir que esse conhecimento esteja disponível para outras pessoas?
+
+Procuro registrar não somente a decisão tomada, mas também o contexto e os motivos que levaram àquela escolha.
+Para decisões arquiteturais relevantes, utilizo ADRs, documentando o problema que precisava ser resolvido, as alternativas avaliadas, a justificativa da escolha e os trade-offs envolvidos.
+Também procuro centralizar essa documentação em um repositório de conhecimento compartilhado, mantendo as informações acessíveis e atualizadas.
+Além da documentação, considero importante promover sessões de compartilhamento técnico, envolvendo as squads que possam ser impactadas ou se beneficiar daquela solução.
+Essa era uma prática que utilizava bastante durante minha atuação no COE. Como desenvolvíamos soluções que atendiam diversas squads da comunidade, promovia sessões de compartilhamento para apresentar as soluções, explicar as decisões técnicas e esclarecer dúvidas dos desenvolvedores.
+Entendo que apenas documentar não garante que o conhecimento seja disseminado.
+Meu objetivo com essas práticas é garantir a rastreabilidade das decisões, preservar a memória técnica dos projetos, reduzir a dependência de pessoas específicas e facilitar futuras evoluções das soluções.
+
+ 
+
+Me conta sobre um projeto em que você teve um papel importante de liderança técnica. Qual era o desafio, como você definiu o direcionamento técnico e como envolveu as outras pessoas nessa construção?
+
+Um projeto em que tive um papel importante de liderança técnica foi o de migração de clientes entre carteiras de officers, na época em que atuava como Tech Lead de uma squad composta por seis integrantes.
+Esse era o principal projeto da squad naquele momento e tínhamos um prazo bastante desafiador.
+Uma das principais complexidades era a dependência de outra área do banco, pois nossa solução era responsável pela criação das solicitações de transferência, enquanto a efetivação da migração dos clientes era realizada por essa outra área.
+Como os cronogramas das equipes não estavam totalmente alinhados, existia um risco de comprometermos nossa entrega.
+Meu primeiro direcionamento foi revisitar o roadmap do projeto, mapear as dependências e identificar quais atividades poderiam ser antecipadas, permitindo que o time continuasse evoluindo enquanto aguardávamos as entregas da outra área.
+Em relação ao direcionamento técnico, procurava não centralizar as decisões. Promovia discussões e refinamentos técnicos com os desenvolvedores, incentivando que eles também propusessem soluções e participassem das decisões.
+Na distribuição das atividades, considerava tanto as competências dos integrantes quanto o momento do projeto.
+Como estávamos em um cenário de prazo apertado, direcionei as atividades para os profissionais que possuíam maior domínio técnico sobre cada demanda, buscando aumentar a previsibilidade da entrega.
+Porém, em cenários com maior flexibilidade de prazo, costumo incentivar os desenvolvedores a atuarem em demandas nas quais ainda não possuem tanto domínio, proporcionando oportunidades de aprendizado e expansão de suas competências.
+Faço isso porque considero importante que o conhecimento não fique concentrado em determinadas pessoas e que o time esteja preparado para assumir diferentes desafios.
+Como resultado dessa estratégia, conseguimos avançar com o desenvolvimento dos nossos componentes sem ficarmos paralisados pelas dependências externas.
+Quando a outra área disponibilizou o serviço, já estávamos com boa parte da nossa solução preparada, sendo necessários apenas pequenos ajustes para efetivar a integração, o que nos permitiu cumprir o prazo esperado.
+Minha visão de liderança técnica é justamente buscar esse equilíbrio entre atender às necessidades imediatas do negócio, envolver as pessoas nas decisões e desenvolver a capacidade técnica do time no longo prazo.
+
+
+Como você atua no desenvolvimento técnico das pessoas do seu time? Como identifica as lacunas de conhecimento e estrutura esse desenvolvimento? Pode me contar um caso de mentoria que você considera bem-sucedido?
+
+Um caso de mentoria que considero bastante relevante foi o acompanhamento de quatro desenvolvedores Salesforce que queriam ampliar seus conhecimentos para atuar também com AWS.
+
+Eles já possuíam experiência em desenvolvimento dentro do ecossistema Salesforce, mas precisavam desenvolver competências relacionadas aos serviços AWS e aos processos de desenvolvimento e implantação de aplicações na nuvem.
+
+Para apoiar essa evolução, trabalhei tanto o conhecimento conceitual quanto a aplicação prática.
+
+Inicialmente, realizava sessões de compartilhamento técnico para explicar os serviços AWS, suas características e possibilidades de utilização.
+Também realizava sessões de pair programming, nas quais conseguíamos aplicar esses conhecimentos na prática e esclarecer dúvidas durante as implementações.
+
+À medida que eles evoluíam, fui transferindo gradualmente a responsabilidade pelas implementações. Os próprios desenvolvedores passaram a conduzir as atividades e me acionavam para revisar as soluções desenvolvidas e fornecer orientações quando necessário.
+Dessa forma, conseguia acompanhar a evolução deles e incentivar cada vez mais a autonomia técnica.
+
+Como resultado, hoje esses quatro profissionais já conseguem desenvolver serviços e realizar implantações na AWS de forma independente.
+Para mim, o maior valor dessa experiência não foi simplesmente transmitir conhecimento sobre uma tecnologia, mas contribuir para ampliar a capacidade técnica do time, desenvolver a autonomia dos profissionais e reduzir a dependência de pessoas específicas.
+
+Palavras-chave para memorizar
+Salesforce → AWS → Sessões técnicas → Pair programming → Implementação independente → Revisão → Autonomia → Capacidade do time.
+
+
+Como é que você mede essa evolução das pessoas? Como você identifica se elas estão caminhando bem ou se precisa mudar sua estratégia de desenvolvimento?
+
+Eu procuro medir a evolução das pessoas principalmente pelo ganho de autonomia, pela qualidade das entregas e pela capacidade de tomada de decisão.
+Inicialmente, busco entender o nível de conhecimento da pessoa, quais são suas dificuldades e quais competências ela precisa desenvolver.
+Ao longo do acompanhamento, observo alguns indicadores, como a redução da necessidade de apoio, a qualidade das implementações, a recorrência de apontamentos nos code reviews e a capacidade de propor soluções e justificar suas decisões técnicas.
+Também procuro manter conversas periódicas para entender como a própria pessoa percebe sua evolução e quais dificuldades ainda está enfrentando.
+Quando percebo que não está evoluindo conforme o esperado, procuro entender se a estratégia que estou utilizando é adequada ao perfil daquela pessoa. Posso mudar a abordagem, utilizando mais sessões de pair programming, exemplos práticos ou dividindo desafios complexos em atividades menores.
+Para mim, um dos principais sinais de sucesso de uma mentoria é quando aquela pessoa deixa de depender de mim para resolver determinados problemas e passa, inclusive, a compartilhar aquele conhecimento com outras pessoas do time.
+
+“Você consegue me contar um caso de mentoria em que não obteve o resultado esperado? O que aconteceu, qual foi sua responsabilidade nesse resultado e o que você faria diferente hoje?”
+
+Tive uma experiência de mentoria com uma cientista de dados que precisava ampliar seus conhecimentos de backend para integrar modelos e prompts de IA aos serviços existentes.
+Como eu tinha experiência nessa parte de integração, me disponibilizei proativamente para ajudá-la.
+Inicialmente, nossa dinâmica era bastante prática. Realizávamos sessões em conjunto para desenvolver as integrações necessárias.
+Porém, na tentativa de acelerar as entregas e ajudar na resolução dos desafios, acabei assumindo boa parte das implementações.
+Ela acompanhava o desenvolvimento e entendia o que estávamos fazendo, mas não tinha tantas oportunidades de executar as atividades sozinha.
+Isso ficou evidente quando precisou integrar um fluxo de IA em outro serviço ECS e ainda encontrou dificuldades, continuando dependente do meu apoio.
+Nesse momento, percebi que minha abordagem havia priorizado a entrega técnica, mas não o desenvolvimento da autonomia daquela profissional.
+O principal aprendizado que tirei dessa experiência foi que mentoria não é resolver o problema pela outra pessoa, mas criar condições para que ela desenvolva a capacidade de resolver problemas semelhantes de maneira independente.
+Hoje, em uma situação parecida, estruturaria a mentoria com mais atividades práticas conduzidas pela própria pessoa, utilizando meu apoio principalmente para orientar, revisar as implementações e fornecer feedbacks.
+Também buscaria validar a evolução ao longo do acompanhamento, observando se a pessoa está conseguindo aplicar os conhecimentos adquiridos em novos desafios com menor necessidade de apoio.
+
+
+Me conta sobre uma decisão técnica importante que você precisou tomar em um projeto. Quais alternativas você avaliou, quais trade-offs considerou e como chegou à decisão final?
+
+Uma decisão técnica importante que tomei foi durante o desenvolvimento do Glue Democratizador, uma solução criada para padronizar a disponibilização dos dados do iBBA 360.
+Na época, tínhamos 56 jobs do AWS Glue, praticamente um para cada objeto. Isso dificultava a sustentação, gerava duplicidade de código e criava uma dependência de desenvolvimento para disponibilizar novos objetos.
+Além disso, não existia uma padronização, pois cada job havia sido desenvolvido de uma maneira diferente.
+Identifiquei que grande parte dessas implementações possuía responsabilidades semelhantes e enxerguei uma oportunidade de reutilização.
+Diante desse cenário, tínhamos a possibilidade de continuar evoluindo as implementações individuais ou investir na construção de uma solução genérica e reutilizável.
+Optei pela segunda abordagem, separando as particularidades de cada objeto da implementação técnica, utilizando arquivos YAML para definir os mapeamentos e as transformações necessárias.
+O principal trade-off dessa decisão foi assumir uma maior complexidade inicial de desenvolvimento em troca de uma menor complexidade de sustentação e evolução no longo prazo.
+Outro ponto importante foi preservar o isolamento dos processamentos. Apesar de termos uma única implementação compartilhada, cada objeto possui sua execução independente.
+Dessa forma, uma falha específica no processamento de determinado objeto não interrompe as demais execuções.
+Como resultado, substituímos 56 implementações individuais por uma única implementação reutilizável, que passou a ser utilizada pela RT na democratização de todos os objetos do iBBA 360.
+Antes, disponibilizar um novo objeto exigia criar um repositório e desenvolver código específico. Com a nova abordagem, o processo passou a ser realizado por meio de configurações em YAML, levando aproximadamente um dia.
+O que considero mais relevante nessa decisão foi ter investido em uma solução que reduziu a complexidade operacional, estabeleceu um padrão técnico e passou a atender uma necessidade mais ampla da organização.
+
+
+Me conta sobre uma situação em que você propôs uma inovação ou uma melhoria significativa. Como você identificou essa oportunidade e qual foi o impacto gerado?
+
+Um projeto que considero bastante relevante foi o iuInspector. 
+Na época, tínhamos um problema de custo e de dependência operacional. Para investigar incidentes em produção no Salesforce, profissionais técnicos precisavam ter uma licença, mesmo quando a necessidade era apenas consultar informações. 
+Isso gerava dois problemas: um custo elevado de licenciamento e a dependência de profissionais que já possuíam acesso para realizar os diagnósticos.
+Ao identificar que grande parte dessa necessidade estava relacionada apenas à consulta de informações, enxerguei uma oportunidade de reduzir custos e ampliar a autonomia das equipes técnicas. 
+Desenvolvi uma solução na AWS, integrada ao Salesforce, que disponibilizava a consulta aos dados de produção em modo somente leitura.
+Uma preocupação importante durante a construção da solução foi a segurança e a governança dos dados.
+Estruturei a solução para utilizar o fluxo corporativo de aprovação de acessos, garantindo que os usuários só recebessem permissão após autorização do gestor.
+Além disso, restringimos as permissões do usuário de integração, impedindo que dados sensíveis fossem disponibilizados através da ferramenta.
+Como resultado, conseguimos retirar 20 licenças Salesforce, gerando uma economia aproximada de 50 mil dólares por ano.
+Também reduzimos o tempo médio de sustentação de três horas para aproximadamente 30 minutos, representando uma redução de cerca de 83%.
+Além dos resultados financeiros e operacionais, a solução ampliou a autonomia das equipes técnicas e hoje faz parte da rotina de sustentação.
+O que considero mais relevante nesse projeto foi ter transformado um problema operacional recorrente em uma solução reutilizável, gerando impacto financeiro, ganho de produtividade e autonomia para as equipes, sem deixar de considerar os requisitos de segurança e governança.
+
+
+Na sua visão, qual é o seu principal diferencial como líder técnico ou como especialista de engenharia de software?
+
+Acredito que meu principal diferencial seja a capacidade de ter uma visão mais ampla na construção de produtos e soluções, olhando não somente para as necessidades da minha squad, mas também para as necessidades da comunidade como um todo.
+Quando identifico um problema, procuro entender se ele é específico daquele contexto ou se outras equipes também enfrentam desafios semelhantes.
+A partir disso, busco construir soluções reutilizáveis, padronizadas e que possam gerar valor em uma escala maior.
+Alguns exemplos dessa atuação são o Glue Democratizador, o iuInspector e o Framework CRMA, que surgiram a partir de necessidades específicas, mas passaram a atender outras equipes e gerar benefícios mais amplos para a organização.
+Além da construção dessas soluções, também considero importante disseminar o conhecimento técnico e desenvolver a autonomia das equipes, para que elas consigam utilizar e evoluir essas soluções sem depender diretamente de mim.
+Acredito que meu diferencial esteja justamente nessa capacidade de conectar conhecimento técnico, visão de negócio e atuação transversal, potencializando os resultados não apenas da minha squad, mas de toda a comunidade.
+
+
+
+
+#codebase
