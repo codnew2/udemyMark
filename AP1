@@ -1,0 +1,149 @@
+#1. Apresentacao
+
+    Situação
+        - iniciei em 2020 CRM Hub IBBA
+        - full stack e tech lead de uma squad de 6 integrantes
+        - projetos voltado a gestao de carteira do officer (objetivo visao consolidada dos clientes)
+        - em 2021 recebi convite internalizar e passei atuar em outro projeto de CRM dessa vez na salesforce
+        - trabalhando desenvolvimento nativo da plataforma quanto em integracoes com a AWS
+        - posteriormente passei a integrar o COE do ibba
+        - passei a desenvolver solucoes nao apenas para uma squad , mas para atender necessidades da RT e da comunidade
+       - nesse periodo pude atuar na padronizacao de solucoes, disseminacao de conhecimentos, apoio tecnico e na construcao de ferramentas que hoje fazem parte da rotina de equipes
+      - atualmente estou iniciando uma nova etapa no CRM cognitivo que é um projeto que busca utilizar IA para transformar interacaoes entre officers e clientes em insights que apoiam as estrategias dos officers
+      - e essa é minha trajetória aq no banco 
+
+
+#2. Portal Upload (conhecimento concentrado em mim)
+
+    Situação: dependencia de desenvolvimento
+    Tarefa
+        -disseminar conhecimento
+    Ação
+        - documentacao existia mais parece que nao tava sendo suficiente
+       - video explicativo abordando as principais duvidas
+    Resultado
+        - autonomia
+    (Lição)
+        -nao é só construir a solucao e a doc, mas as vezes é importante chamar o time e entender pq nao estao conseguindo atuar 
+
+
+#2.1 Framework CRMA (resistência por parte da liderança)
+
+    Situação - cargas altas 6h usando mulesoft
+    Tarefa - tombar para aws porem divergencia para ir digibee
+    Ação - poc
+    Resultado - digibee nao dava certo e fui pra aws , cargas de 6h pra 45 min
+    (Lição)
+        - Desgaste com lideranca
+
+
+#3. Como é que você mede essa evolução das pessoas?
+
+    - ganho de autonomia 
+    - qualidade das entregas
+    - capacidade de tomada de decisão
+
+    * Inicialmente, busco entender o nível de conhecimento da pessoa, quais são suas dificuldades e quais competências ela precisa    desenvolver. 
+    * Ao longo do acompanhamento, observo alguns indicadores, como a redução da necessidade de apoio, a qualidade das implementações, a recorrência de apontamentos nos code reviews e a capacidade de propor soluções e justificar suas decisões técnicas.
+    * Quando percebo que não está evoluindo conforme o esperado, procuro entender se a estratégia que estou utilizando é adequada ao perfil daquela pessoa.
+    * Para mim, um dos principais sinais de sucesso de uma mentoria é quando aquela pessoa deixa de depender de mim para resolver determinados problemas
+
+#4. Migrações de cliente (liderança técnica e distribuição de demandas)
+
+    Situação : Principal projeto da squad, prazo desafiador e dependências externas.
+    Tarefa: Liderar tecnicamente seis integrantes e garantir a evolução do projeto.
+    Ação: Repriorização do roadmap, gestão de dependências, refinamentos colaborativos e distribuição estratégica das atividades.
+    Resultado:  Cumprimento do prazo, antecipação das implementações e necessidade de pequenos ajustes na integração final.
+
+
+#5. uma ideia técnica para uma liderança  ou pessoas que nao tem conhecimento técnico
+
+  - Situação: entender publico, suas necessidades e quais informações são relevantes para ele 	- Costumo utilizar recursos visuais, como diagramas e fluxogramas, além de analogias com situações do cotidiano
+  - Tarefa; projeto Memória do Cliente 
+  - Ação: interagir com dois públicos, gerentes e supus e depois jurídico , quer saber mais sobre a segurança dos dados , como os dados seriam armazenados estruturados 
+
+    Resultado
+        - Como resultado, as lideranças conseguiram perceber o potencial do produto
+        - Com o jurídico o resultado foi o de acordo do jurídico para a coleta dessas informações,
+
+
+#6. comunicar ao seu gerente ou a uma liderança de negócio que uma entrega não aconteceria na data 
+   - MEMORIA CLIENTE
+
+   - Situação projeto grande
+   - Tarefa identificar riscos
+   - Ação levantar rodmap e apresentei para a liderança o risco de atraso e os fatores que estavam contribuindo pra ele 
+   - Resultado: A liderança compreendeu a situação e direcionou mais dois profissionais 
+
+#7. registrar essa decisão e garantir que esse conhecimento esteja disponível para outras pessoas? 
+
+  - Não somente a decisão tomada, mas também o contexto e os motivos que levaram àquela escolha.
+  - Para decisões arquiteturais, utilizo ADRs, documentando 
+  - Também procuro centralizar essa documentação em um repositório de conhecimento compartilhado,
+  - Além da documentação, considero importante promover sessões de compartilhamento técnico, envolvendo as squads que possam ser impactadas ou se beneficiar daquela solução.
+
+#8. Mentoria que deu certo
+
+  - quatro desenvolvedores Salesforce que queriam ampliar seus conhecimentos para atuar também com AWS.
+  - Eles já possuíam experiência em desenvolvimento dentro do ecossistema Salesforce, mas precisavam desenvolver competências relacionadas aos serviços AWS 
+  - trabalhei tanto o conhecimento conceitual quanto a aplicação prática.
+  - Pair programing
+  - Foram puxando demandas aws
+  - E hoje ja cuidam de vários serviços da squid em aws
+
+#9. mentoria em que não obteve o resultado 
+
+  - cientista de dados
+
+#10. Decisão técnica importante que você precisou tomar em um projeto.
+  - Glue Democratizador,
+    * Situação 
+    * Tarefa
+    * Ação
+    * Resultado
+
+#11. inovação ou uma melhoria significativa.
+
+  - Iu inspector ou glue democratizador 
+
+    * Situação 
+    * Tarefa
+    * Ação
+    * Resultado
+
+#12. líder técnico ou como especialista de engenharia de software
+ter uma visão mais ampla na construção de produtos e soluções,
+
+#13. Situacao que vi alguem desmotivado e consegui motivar , observar evolucao 
+
+  - Caso will , desmotivacao trouxe liderança pra demos 
+
+  - Situação 
+  - Tarefa
+  - Ação
+    - Resultado: comecei a perceber uma evolução no seu comportamento
+
+#14. uma solução nao deu certo e precisou corrigir a rota
+
+  - Caso frameworks tentamos digibee por ser rápido e nao deu certo
+
+#15. Como medir se o produto esta sendo um sucesso?
+  
+  - Engajamento depois do lançamento 
+  - Em seguida valor de negócio: o produto reduziu custo, tempo ou retrabalho, ou gerou receita?
+
+#16. como esta alinhado o okr de suas entregas com o negocio?
+
+  - Situação: início deste semestre tivemos algumas mudanças na estrutura das superintendências o que levou a uma revisão da estratégia e dos objetivos da área.
+
+  - Por esse motivo, ainda não temos OKRs de negócio específicos formalizados para a nossa squad neste ciclo.
+
+  - Do ponto de vista técnico, temos um compromisso de modernização, cujo objetivo é evoluir de 88% para 100% das SNs modernizadas.
+
+  - Já na perspectiva de negócio, nossas entregas estão diretamente conectadas a um OKR da área comercial, que é a redução do tempo non-sales dos officers.
+
+O objetivo é reduzir o tempo que esses profissionais dedicam a atividades operacionais e administrativas, permitindo que tenham mais disponibilidade para atuar no relacionamento com os clientes e na geração de negócios.
+Um exemplo dessa conexão é o projeto Memória do Cliente, no qual estamos utilizando inteligência artificial para automatizar a consolidação de informações provenientes de e-mails e reuniões, gerando resumos executivos, assuntos, timelines e, futuramente, pendências.
+
+Dessa forma, mesmo ainda não tendo um OKR de negócio específico formalizado para a squad, temos clareza sobre o objetivo de negócio que nossas entregas buscam atender.
+
