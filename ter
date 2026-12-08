@@ -1,0 +1,61 @@
+preciso fazer uma apresentacao da demo de amanha, ja tenho essa estrutura pre definida
+
+nao quero focar só muito na parte tecnica, pois vai ter mais times de negocios tbm na reuniao
+
+
+queria incluir com base no fluxo desse ecs como ta seguindo algo assim pra deixar na apresentacao pra mostrar complexidade
+
+ou se incluir talvez um fluxo desse aqui: Fase 2 — Agente de IA
+
+        ┌─────────────────────┐
+
+        │ Objetivo do usuário │
+
+        └──────────┬──────────┘
+
+                   │
+
+                   ▼
+
+        ┌─────────────────────┐
+
+        │   Agente com LLM    │
+
+        │                     │
+
+        │   Tools + Memory    │
+
+        │                     │
+
+        │ Planeja → Age       │
+
+        │    ↑        │       │
+
+        │    └─ Observa       │
+
+        └──────────┬──────────┘
+
+                   │
+
+                   ▼
+
+        ┌─────────────────────┐
+
+        │   Resultado final   │
+
+        └─────────────────────┘
+
+nesse fluxo sera que tem o Chain of Thought (cadeia de raciocínio)?
+se fizer algo assim tbm: 1. Onde o LLM entra em cada etapa?
+
+
+Etapa	Responsável	O que acontece
+1. Identificar o modelo solicitado	LLM	Interpreta o pedido e identifica o notebook desejado
+2. Consultar preços	LLM + Tool	O LLM seleciona a ferramenta, e ela consulta os preços
+3. Comparar preços	LLM	Analisa os resultados das consultas e identifica a melhor opção conforme os critérios
+4. Solicitar aprovação	LLM + Backend	O LLM pode preparar a solicitação, mas o backend aplica a regra de aprovação
+5. Executar a compra	Tool + Backend	Após autorização, a ferramenta chama a API responsável pela compra
+
+Fazer um quadrado em forma de tabela tipo essa acima, porem de como é o fluxo aqui 
+
+fazer algo igual dessa imgame: 2. Visualizando a arquitetura 
