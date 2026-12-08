@@ -59,3 +59,22 @@ Etapa	Responsável	O que acontece
 Fazer um quadrado em forma de tabela tipo essa acima, porem de como é o fluxo aqui 
 
 fazer algo igual dessa imgame: 2. Visualizando a arquitetura 
+
+Como tem mais de uma chamada de llm no codigo. mostrar que existe um codigo de orquestracao. Podendo fazer:
+
+1. Enviar a solicitação ao LLM.
+2. Receber a decisão ou solicitação de ferramenta.
+3. Validar e executar a ferramenta.
+4. Enviar o resultado novamente ao LLM.
+5. Repetir o processo quando necessário.
+	•		6.	Encerrar a execução quando o objetivo for atingido ou algum limite for alcançado.
+
+Mostrar onde tem execucao deterministica
+
+Essas outras imagens que coloquei tbm é legal
+
+Entao, nao queria deixar mto tech a apresnetacao mas queria deixar tbm pra um publico nao tech pois vai ter pessoas de negocios 
+
+Entao pensei em ser moderado 
+
+mostrar talvez o fluxo assim de atualizar timeline e resumo executivo igaul uma das imagens que estou anexando
