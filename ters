@@ -1,0 +1,44 @@
+1 - Na última demo, apresentei a geração do resumo executivo. Nesta sprint, avancei na construção da timeline, trazendo uma visão complementar do resumo executivo sobre a evolução do relacionamento com o cliente.
+
+Nessa sprint tinha dois objetivos, atuar na construção do agente com o que tínhamos e queríamos tbm gerar resultados utilizando dados reais e levar essas duas visões tanto do resumo executivo quanto da timeline, de forma complementar, para validação com os próprios users."
+
+E para chegarmos a essa validação, tínhamos um desafio que ia além da construção dos agentes
+
+2 - Então pra gente conseguir fazer essa construção do agente a geracao do resumo executivo e da timeline e a validação junto com os usuários  O desafio estava dividido em três grandes etapas: 
+- viabilizar o acesso aos dados reais dos users, 
+- construir os agentes capazes de transformar essas informações em conhecimento e, principalmente
+- validar se os resultados gerados faziam sentido para quem está na ponta.
+
+Então a gente queria sair da validação técnica e chegar a validação com o negocio 
+
+Gancho para o próximo slide:
+"Mas antes de conseguirmos gerar qualquer resultado, precisávamos superar o primeiro desafio: viabilizar esses dados pra gente conseguir gerar tanto o resumo executivo quanto a timeline 
+
+3 - Então pra não ficarmos dependentes da conclusão de todas as peças definitivas da arquitetura, estruturei um caminho que permitisse avançar na construção e validação dos agentes
+
+Gancho para o próximo slide:
+"Com os dados disponíveis e contextualizados, surgiu um novo desafio: como identificar, dentro de todo esse volume de informações, aquilo que realmente é relevante para o cliente?"
+
+4 - Um dos principais desafios na construção da timeline foi entender que nem toda informação precisa se transformar em um acontecimento.
+
+O objetivo da nossa inteligência é identificar essas informações relevantes e transformá-las em acontecimentos contextualizados, evitando que a timeline seja simplesmente uma reprodução das interações."
+
+Gancho para o próximo slide:
+"E para realizar essa transformação, estruturamos uma estratégia que combina inteligência artificial com regras e etapas de processamento controladas."
+
+
+5 - Estruturei um fluxo de orquestração, no qual tem etapas de execução determinística, responsáveis por organizar as informações e aplicar regras, e a parte de inteligência artificial, responsáveis pela interpretação e consolidação dos acontecimentos.
+
+E no fim , a timeline estruturada
+
+Gancho para o próximo slide:
+"Mas construir a timeline inicial era apenas uma parte do desafio. Precisávamos também pensar em como essa memória continuaria evoluindo ao longo do tempo."
+
+6 - Então a gente tem ali a carga full, responsável por construir o histórico inicial a partir de um ano de informações.
+
+E a carga delta, responsável por incorporar novas informações à memória existente, evitando a necessidade de reprocessar todo o histórico a cada nova interação.
+
+Retirar slide 7 
+
+
+
