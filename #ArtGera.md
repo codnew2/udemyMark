@@ -1,4 +1,4 @@
-# Fluxo: Resumo Executivo e Timeline
+# Fluxo da IA: Resumo Executivo e Timeline
 
 ## Objetivo
 
@@ -35,21 +35,29 @@ RESUMO EXECUTIVO (por grupo)
 
 ```mermaid
 flowchart TD
-    A["Preparação das interações<br/>Organização por grupo, mês e conversa"]
-    B["Análise mensal<br/>Identificação dos temas de cada mês"]
-    C["Correlação dos temas<br/>Agrupamento em assuntos"]
-    D["Consolidação dos assuntos<br/>Histórico e pendências"]
-    E["Resultados<br/>Timeline, Assuntos e Resumo Executivo"]
+    A["1, 2 e 3. Preparação das interações<br/>Organização por grupo, mês e conversa"]
+    B["4.1 Análise mensal<br/>Identificação dos temas de cada mês"]
+    C["4.2 Fechamento do mês (condicional)<br/>Revisão do título e resumo mensal"]
+    T["Timeline mensal gerada<br/>Título, resumo, temas e interações"]
+    D["4.3 Juntar temas em assuntos<br/>Consolidação por grupo econômico"]
+    E["4.4 Resumo de cada assunto<br/>Histórico e pendências"]
+    F["4.5 Resumo Executivo<br/>Visão geral do grupo"]
+    R["Resumo Executivo gerado<br/>Panorama, assuntos e pendências"]
+    G["5. Validar e gravar<br/>Persistência no DynamoDB"]
 
-    A --> B --> C --> D --> E
+    A --> B --> C --> T --> D --> E --> F --> R --> G
 
     classDef codigo fill:#ffffff,stroke:#64748b,color:#172033
     classDef ia fill:#fff2dc,stroke:#b87928,color:#8c510f
-    class A,E codigo
-    class B,C,D ia
+    classDef marco fill:#e7f5ee,stroke:#45856e,color:#146a51
+    class A,G codigo
+    class B,C,D,E,F ia
+    class T,R marco
 ```
 
-Em laranja: etapas de IA. A preparação, a validação e a gravação dos resultados são realizadas pelo código.
+Em laranja: etapas de IA. Em verde: marcos de geração dos resultados. A etapa 4.2 é executada somente quando necessária; caso contrário, permanece o resultado da 4.1.
+
+**Importante:** ao final da etapa 4.2 (ou da 4.1, quando não há revisão), a Timeline já possui o conteúdo mensal gerado. Na etapa 4.3, os temas recebem a associação aos assuntos consolidados do grupo. A partir daí, são construídos os resumos por assunto e o Resumo Executivo. Ambos os resultados são validados e gravados somente na etapa 5.
 
 ## Visão geral em uma linha
 
@@ -58,9 +66,11 @@ Em laranja: etapas de IA. A preparação, a validação e a gravação dos resul
 3. Meses e conversas
    - 4.1 Análise mensal — IA
    - 4.2 Fechamento do mês* — IA
+   - **Marco: Timeline mensal gerada (conteúdo mensal).**
    - 4.3 Juntar em assuntos — IA
    - 4.4 Resumo por assunto — IA
    - 4.5 Resumo executivo — IA
+   - **Marco: Resumo Executivo gerado.**
 5. Validar e gravar
 
 As etapas 4.1 a 4.5 usam IA. * A 4.2 só roda em alguns casos. As etapas 1, 2, 3 e 5 são feitas só pelo código.
@@ -71,8 +81,8 @@ As etapas 4.1 a 4.5 usam IA. * A 4.2 só roda em alguns casos. As etapas 1, 2, 3
 
 | Tabela | Para que serve |
 |---|---|
-| `tabela_memo_clie` | Origem: as interações (emails, WhatsApp, callReports...) e o controle `isProcessado`. |
-| `tabela_linh_temp_clie` (**Timeline**) | 1 item por grupo e mês, com título, resumo e assuntos do mês. |
+| `tb_memo_clie` | Origem: as interações (emails, WhatsApp, callReports...) e o controle `isProcessado`. |
+| `tblinh_temp_clie` (**Timeline**) | 1 item por grupo e mês, com título, resumo e assuntos do mês. |
 | `resumo_executivo` (**Resumo Executivo**) | 1 item por grupo, com manchete, visão geral e todos os assuntos. |
 
 ## Vocabulário (do menor para o maior)
@@ -85,7 +95,7 @@ As etapas 4.1 a 4.5 usam IA. * A 4.2 só roda em alguns casos. As etapas 1, 2, 3
 
 ## O exemplo usado no documento (fictício)
 
-Grupo `900123` · Grupo Exemplo Industrial · idEmpr `123456`.
+Grupo `900123` · Grupo Exemplo Industrial · idEmpresa `987654321`.
 
 | Interação | Canal / thread | Data | Conteúdo |
 |---|---|---|---|
@@ -106,7 +116,7 @@ Grupo `900123` · Grupo Exemplo Industrial · idEmpr `123456`.
 
 ## 1. Descobrir os grupos — SEM IA
 
-O sistema procura na `tabela` os registros da idEmpre com `isProcessado = 0` e descobre a quais grupos econômicos eles pertencem. **A idEmpre só serve para encontrar os grupos.** Daqui para frente, o trabalho é feito **grupo por grupo.**
+O sistema procura na `tbjn5010_memo_clie` os registros da idEmpresa com `isProcessado = 0` e descobre a quais grupos econômicos eles pertencem. **A idEmpresa só serve para encontrar os grupos.** Daqui para frente, o trabalho é feito **grupo por grupo.**
 
 Para dois processos não trabalharem no mesmo grupo ao mesmo tempo, o grupo recebe uma trava (`__RESUMO_LOCK__#900123`) de 300 segundos, renovada a cada 100.
 
@@ -242,6 +252,12 @@ Textos muito longos são quebrados em partes (`parte 1/3, 2/3...`) sem cortar na
 **No exemplo:** 2026-10 tem o Call Report #4, então roda, e o título vira “Fábrica SP aprovada e renovação do giro”. 2026-09 não roda.
 
 **O fechamento do mês é a revisão final do título e do resumo do mês, usada só quando o texto da 4.1 pode estar incompleto ou grande demais.**
+
+---
+
+> **Marco 1 — Timeline mensal gerada.** O título, o resumo, os temas e as referências às interações de cada mês estão disponíveis. A próxima etapa associa os temas aos assuntos do grupo; a Timeline ainda não foi gravada.
+
+### Início da consolidação por grupo econômico
 
 ## 4.3 Juntar temas em assuntos — IA
 
@@ -443,12 +459,16 @@ O `resumo_anterior` vem preenchido no Delta (com o resumo atual do assunto) ou q
 
 **A 4.5 lê a história de todos os assuntos e escreve a manchete e o panorama do relacionamento com o grupo.**
 
+---
+
+> **Marco 2 — Resumo Executivo gerado.** A visão geral do grupo e os resumos dos assuntos, com as pendências em aberto, estão disponíveis. A próxima etapa valida e grava os resultados.
+
 ## 5. Validar, gravar e marcar — SEM IA
 
 - Antes de gravar, o código confere a cobertura das interações, títulos sem repetição e o tamanho máximo de cada item no DynamoDB (350.000 bytes).
 - Se algo falhar, **nada é gravado** e o estado anterior do grupo continua intacto.
 - Grava a Timeline (1 item por mês, janela de 12 meses) e o Resumo Executivo (1 item por grupo).
-- Marca as interações processadas na `tabela_memo_clie` com `isProcessado = 1`.
+- Marca as interações processadas na `tbjn5010_memo_clie` com `isProcessado = 1`.
 
 ## 6. De onde vêm os campos da resposta da IA?
 
